@@ -342,8 +342,8 @@ theorem history_scale_from (c : Cover) (b : Nat) (i : Box) (hi : i ∈ c b) (d :
   | succ d ih =>
     obtain ⟨j,hj,hlo,hhi⟩ := ih
     refine ⟨j.scale, List.mem_append_left _ (List.mem_map_of_mem hj), ?_, ?_⟩
-    · simp [Box.scale, hlo, Int.pow_succ, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
-    · simp [Box.scale, hhi, Int.pow_succ, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+    · simp [Box.scale, hlo, Int.pow_succ, Int.mul_comm, Int.mul_left_comm]
+    · simp [Box.scale, hhi, Int.pow_succ, Int.mul_comm, Int.mul_left_comm]
 
 theorem stepWidth_at_batch (b : Nat) : stepWidth (2*(b+3)) = 4^(b+5) := by
   induction b with
@@ -665,7 +665,7 @@ theorem units_of_covers (u : Int) (w : Nat) (xs : List Box) (i : Box)
     have h : xs.any (fun j => decide (j.lo ≤ u+(w : Int) ∧ u+(w : Int) < j.hi)) = true :=
       List.any_eq_true.mpr ⟨i, hm, decide_eq_true (by constructor <;> omega)⟩
     have hh := ih (by omega)
-    simp only [units, hh, mark, h, if_true, Int.natCast_succ]
+    simp only [units, hh, mark, h, ite_true, Int.natCast_succ]
 
 end FiniteUnion
 
@@ -675,7 +675,7 @@ private def deficit (c : Cover) (p d : Nat) (k : Int) : Int :=
     FiniteUnion.units (k*(windowWidth p d : Int)) (windowWidth p d) (history c (p+d))
 
 private theorem width_succ (p d : Nat) : windowWidth p (d+1) = 2 * windowWidth p d := by
-  simp [windowWidth, Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  simp [windowWidth, Nat.pow_succ, Nat.mul_comm, Nat.mul_left_comm]
 
 private theorem deficit_step (c : Cover) (N : Nat) (hc : ∀ b, N ≤ b → Box.total (c b) ≤ 32)
     (p : Nat) (hp : N ≤ p) (d : Nat) (k : Int) :
